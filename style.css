@@ -1,0 +1,164 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    background-color: #f0f0f0; 
+}
+
+/* --- ガチャボタンのデザイン --- */
+#gacha-button {
+    background: linear-gradient(to right, #FFA500, #FF0000); 
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease; 
+}
+
+#gacha-button:hover {
+    background: linear-gradient(to right, #FFB733, #FF3333); 
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px); 
+}
+
+/* --- 結果表示エリアのデザイン --- */
+#result {
+    margin-top: 30px;
+    padding: 0; 
+    border: none; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    text-align: center; 
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.2em; 
+    min-height: 2em;
+}
+
+/* 🌟 結果表示エリアのアイコン 🌟 */
+.result-icon {
+    /* インライン要素をブロック要素として扱い、サイズを設定 */
+    display: inline-block;
+    width: 30px; /* アイコンの幅 */
+    height: 30px; /* アイコンの高さ */
+    margin: 0 5px;
+    vertical-align: middle; /* 縦方向の中央揃え */
+
+    /* 画像設定の共通スタイル */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.legendary-result-icon {
+    background-image: url('legendary_icon.png');
+}
+
+.common-result-icon {
+    background-image: url('common_icon.png');
+}
+/* 🌟 ここまで結果表示エリアのアイコン 🌟 */
+
+
+/* --- 個数を強調するためのスタイル --- */
+.count-highlight {
+    font-weight: bold;
+    font-size: 1.6em; 
+    color: #CC0000; 
+    margin: 0 10px; 
+    display: inline-block;
+    min-width: 30px; 
+}
+
+/* --- 🌟 アニメーションエリアのスタイル 🌟 */
+#animation-container {
+    margin-top: 40px; 
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: flex-start; 
+    width: 100%; 
+    padding: 0; 
+    margin: 40px 0 0 0;
+}
+
+/* 宝箱とアイコンの共通コンテナ (20個/行の設定) */
+.gacha-item {
+    width: 5%; 
+    height: 0; 
+    padding-bottom: 5%; 
+    margin: 0; 
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box; 
+    /* borderを削除 */
+}
+
+/* --- 画像アイコンの表示スタイル --- */
+.item-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 背景画像として設定し、全体に表示 */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* レジェンダリー/コモンアイコンのアニメーション用 */
+    opacity: 0; 
+    transform: scale(0); 
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+/* 初期宝箱の画像設定 */
+.chest-box {
+    background-image: url('chest_icon.png');
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* レジェンダリーアイコンの画像設定 */
+.legendary-icon {
+    background-image: url('legendary_icon.png');
+}
+
+/* コモンアイコンの画像設定 */
+.common-icon {
+    background-image: url('common_icon.png');
+}
+
+
+/* 表示時のアニメーション */
+.item-image.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- ✨ レジェンダリーアイテム専用の演出 (光る影と跳ね上がり) ✨ --- */
+/* キラキラ光るアニメーション */
+@keyframes sparkle {
+    0% { box-shadow: 0 0 5px 2px rgba(255, 215, 0, 0.8); }
+    50% { box-shadow: 0 0 15px 5px rgba(255, 215, 0, 1), 0 0 20px 8px rgba(255, 255, 0, 0.5); }
+    100% { box-shadow: 0 0 5px 2px rgba(255, 215, 0, 0.8); }
+}
+
+/* 上に少し跳ね上がるアニメーション */
+@keyframes pop-up {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.1); } 
+    100% { transform: translateY(0) scale(1); }
+}
+
+.item-image.legendary-icon.show {
+    opacity: 1;
+    transform: scale(1); 
+    /* アニメーション適用 */
+    animation: sparkle 1.5s ease-in-out infinite, pop-up 0.3s ease-out; 
+}
